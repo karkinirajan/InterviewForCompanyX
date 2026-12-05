@@ -33,6 +33,13 @@ export function Sidebar({ onNavigate }: { onNavigate: () => void }) {
         <Link className={path === `/${ROUTE_SLUG}` ? "active" : ""} href={`/${ROUTE_SLUG}`} onClick={onNavigate}>
           <span className="nav-num">➜</span><span>Interview route</span>
         </Link>
+        <div className="nav-label">Technical round</div>
+        <Link className={path === "/technical-round/theory" ? "active" : ""} href="/technical-round/theory" onClick={onNavigate}>
+          <span className="nav-num">T</span><span>Theory</span>
+        </Link>
+        <Link className={path === "/technical-round/problems" ? "active" : ""} href="/technical-round/problems" onClick={onNavigate}>
+          <span className="nav-num">P</span><span>Problems</span>
+        </Link>
         <div className="nav-label">The book</div>
         {TRACKS.map((t) => {
           const isOpen = open === t.slug;

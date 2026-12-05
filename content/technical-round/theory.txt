@@ -1,0 +1,277 @@
+# Backend & Python
+What is the difference between a list and a tuple in Python?|A list is mutable; a tuple is immutable. Use tuples for fixed records and lists for collections you edit.
+What are mutable default arguments?|Defaults are evaluated once at function definition. Use None and create a new list or dictionary inside the function.
+What is the difference between == and is?|== compares values using equality; is checks object identity. Use is None for the None sentinel.
+What is a Python generator?|A generator yields values lazily and preserves its state between iterations. It saves memory for large streams.
+What is an iterator?|An iterator implements __iter__ and __next__; next returns items until StopIteration. Iterables produce iterators.
+What is a decorator?|A decorator wraps a function or class to add behavior. Use functools.wraps to preserve function metadata.
+What is a context manager?|A context manager acquires and releases a resource around a with block, including on exceptions. Examples include files and transactions.
+What is the GIL?|In standard GIL-enabled CPython, the global interpreter lock restricts execution of Python bytecode to one thread at a time. Free-threaded builds have different behavior.
+When should you use threads, processes or async?|Use async for many cooperative I/O operations, threads for blocking I/O, and processes for CPU work when isolation or parallelism is needed.
+What does async/await do?|An async function returns a coroutine; await yields control while an awaitable completes. Blocking calls inside it still block the event loop.
+How do you handle exceptions responsibly?|Catch specific exceptions at the boundary, add context to logs, release resources, and return a safe error. Avoid swallowing unexpected failures.
+What is a Python dataclass?|A dataclass generates methods such as __init__ and __repr__ from annotated fields. It is useful for data containers, not automatic input validation.
+What is a type hint in Python?|A type hint documents an expected type and helps static checkers. Python does not automatically enforce annotations at runtime.
+What is the difference between shallow and deep copy?|A shallow copy duplicates the outer container but shares nested objects. A deep copy recursively copies nested objects where possible.
+What are *args and **kwargs?|*args collects extra positional arguments into a tuple; **kwargs collects extra keyword arguments into a dictionary.
+What are Python comprehensions?|Comprehensions construct collections or generators from an iterable with optional filtering. Prefer a regular loop when the expression is hard to read.
+How does dictionary lookup work?|A dictionary uses hashes to locate keys, with equality checks for collisions. Lookup is O(1) on average but can degrade in pathological cases.
+What is duck typing?|Code relies on an object's behavior rather than its declared class. Validate explicit boundaries and use protocols when static checking helps.
+What is the difference between a classmethod and a staticmethod?|A classmethod receives the class as cls; a staticmethod receives no implicit class or instance. Use classmethods for alternate constructors.
+What is a closure?|A closure is a function that captures variables from its enclosing scope. Captured loop variables are resolved later unless bound explicitly.
+What are common HTTP methods?|GET reads, POST usually creates or invokes an action, PUT replaces, PATCH partially updates, and DELETE removes. Choose semantics consistently.
+What does idempotent mean in HTTP?|Repeated identical requests have the same intended effect as one request. GET, PUT and DELETE are defined as idempotent; POST is not guaranteed to be.
+How does an idempotency key protect a payment?|Store a unique client key with the request fingerprint and result atomically. Return the prior result for repeats and reject a changed payload.
+What is the difference between 401 and 403?|401 indicates valid authentication credentials are missing or invalid; 403 means the server understood the request but refuses access.
+When should an API return 404 or 409?|Use 404 when the requested resource is unavailable to the client; use 409 for a conflict with current state, such as a duplicate unique value.
+What is REST?|REST is an architectural style built around resources, representations, stateless requests and a uniform interface. JSON alone does not make an API RESTful.
+What is pagination and why use it?|Pagination bounds response size and database work. Offset is simple; cursor pagination is usually better for large, changing ordered feeds.
+How does cursor pagination avoid missed results?|Use a stable ordering and a unique tie-breaker, then request rows after the last seen key. It reduces shifting-page problems but is not a snapshot guarantee.
+What is CORS?|CORS is a browser-enforced policy controlling cross-origin access to responses. Configure allowed origins, methods and headers; it is not authentication.
+What is CSRF?|CSRF tricks a browser into sending an authenticated request. Defend cookie-authenticated mutations with CSRF tokens, origin checks and appropriate SameSite cookies.
+How does a JWT differ from a session?|A session usually stores state server-side and uses an opaque cookie; a JWT carries signed claims. Both need expiration, secure handling and revocation planning.
+What is the difference between authentication and authorization?|Authentication establishes identity; authorization decides whether that identity can perform an action on a resource. Check both server-side.
+How should passwords be stored?|Use a modern adaptive password hash such as Argon2id with a unique salt and suitable parameters. Never store plaintext or use a fast general-purpose hash alone.
+What is FastAPI dependency injection?|Dependencies are declared on endpoints and resolved by FastAPI. Use them for shared services, authentication and resource lifetimes; make their scope explicit.
+What does Pydantic do in FastAPI?|Pydantic parses and validates request data against declared schemas and supports serialization. Validation does not replace authorization or database constraints.
+What is the difference between def and async def endpoints in FastAPI?|FastAPI runs ordinary def handlers in a thread pool, while async def runs on the event loop. Use awaitable libraries in async handlers and avoid blocking calls.
+How do you manage database sessions in FastAPI?|Provide a request-scoped dependency that opens a session and closes it in finally. Commit or roll back the transaction at a clearly defined boundary.
+How do you test a FastAPI endpoint?|Use a test client, override external dependencies, prepare isolated data, and assert status, body and authorization. Include error and permission cases.
+What is ASGI?|ASGI is a Python interface between asynchronous web servers and applications. It supports HTTP and long-lived protocols such as WebSockets.
+What is WSGI?|WSGI is a synchronous Python web server interface. ASGI supports asynchronous request handling and is appropriate for async applications.
+What is Django ORM lazy evaluation?|A QuerySet describes a query and usually executes when evaluated, such as iteration or list(). Be mindful of repeated evaluation and query counts.
+How do select_related and prefetch_related differ?|select_related joins single-valued relations in SQL; prefetch_related performs additional queries and joins in Python, useful for many-valued relations.
+What is the N+1 query problem?|Loading N objects and then fetching a related object per row causes N extra queries. Inspect query counts and batch or eagerly load relations.
+What is a Django migration?|A migration records a versioned schema change. Review generated SQL, deploy compatible changes in stages, and test rollback or recovery plans.
+How do Django transactions work?|transaction.atomic groups database changes so they commit together or roll back on error. Keep transactions short and handle exceptions outside the relevant block.
+What does a DRF serializer do?|A serializer validates and transforms request data and converts objects to representations. Explicitly choose writable fields and handle related data safely.
+What are DRF viewsets and routers?|A viewset groups related actions, and a router generates URL patterns. Use them when conventions fit; explicit views can be clearer for unusual workflows.
+How do DRF permissions differ from authentication?|Authentication identifies the requester; permission classes decide whether access is allowed. Object-level checks must actually be invoked for the object.
+Why filter a DRF queryset by user or tenant?|List endpoints must only return authorized rows; object permissions alone do not automatically filter lists. Scope querysets before serialization.
+How should API errors be shaped?|Return suitable HTTP status codes and a consistent machine-readable code plus a safe message. Include a correlation ID for support without exposing secrets.
+What is OpenAPI?|OpenAPI describes endpoints, inputs, outputs and security schemes in a machine-readable contract. It enables documentation, client generation and contract tests.
+What is middleware?|Middleware wraps request and response processing for cross-cutting behavior such as tracing or security headers. Order matters and exceptions must be handled deliberately.
+What is rate limiting?|Rate limiting caps requests or another resource per identity and time window. Use atomic shared state for multiple instances and return 429 with retry guidance.
+What is a background job?|A background job moves slow or retryable work out of the request path. Persist job state, use a queue and make handlers idempotent.
+How do retries become safe?|Retry transient failures with timeouts, exponential backoff and jitter. Make the operation idempotent and cap attempts; do not retry every error.
+What is a webhook?|A webhook is an HTTP callback triggered by an event. Verify signatures, validate timestamps, deduplicate events and acknowledge quickly before processing.
+What is the difference between unit and integration tests?|A unit test isolates a small behavior; an integration test exercises real boundaries such as a database or HTTP stack. Use both for different failure modes.
+What is a race condition?|A race occurs when a result depends on concurrent timing. Use transactions, constraints, locks or atomic operations to preserve invariants.
+How do you securely handle file uploads?|Limit size and allowed types, validate content, generate safe names, store outside the app process and scan when appropriate. Never trust the filename alone.
+How do you prevent SSRF?|Treat user-supplied URLs as untrusted: restrict schemes and destinations, resolve and recheck addresses, block private networks, and control redirects and egress.
+# Frontend: React, Next.js & TypeScript
+What is the virtual DOM?|React compares rendered element trees and updates the real DOM as needed. The important goal is predictable declarative UI, not a guarantee of zero DOM work.
+What is a React component?|A component is a reusable unit that returns UI from props and state. Keep rendering pure and place effects outside render.
+What are props?|Props are inputs passed from a parent to a component. Treat them as read-only and communicate changes through callbacks or shared state.
+What is React state?|State is data React preserves between renders. Updating it schedules a render; never mutate existing state in place.
+How does React batch state updates?|React groups compatible updates to reduce renders. Use a functional updater when the next value depends on the previous value.
+Why do list items need stable keys?|Keys let React match items across renders and preserve the right state. Use stable IDs, not array indices when order can change.
+What is a controlled input?|A controlled input receives its value from React state and updates through an event handler. Use defaultValue for an uncontrolled input.
+What is useEffect for?|useEffect synchronizes a component with an external system. Return cleanup for subscriptions or timers, and avoid effects for values derivable during render.
+How does an effect dependency array work?|Dependencies identify reactive values read by the effect. React compares them between renders and re-synchronizes when they change.
+Why must hooks be called in a consistent order?|React associates hook state with call order. Call hooks at the top level of components or custom hooks, not conditionally or in loops.
+What is a custom hook?|A custom hook is a function beginning with use that composes hooks to share stateful logic. Each caller gets its own state unless a shared store is used.
+What is lifting state up?|Move shared state to the closest common parent and pass values and callbacks down. This gives related components a single source of truth.
+What is context used for?|Context makes a value available to descendants without passing it through every intermediate component. It does not automatically solve every performance or state-management problem.
+What does useRef do?|A ref holds a mutable value that survives renders without triggering a render when changed. It is also used to reference DOM elements.
+What is useMemo?|useMemo caches a calculated value between renders while dependencies remain unchanged. Use it for measured expensive work or stable identity, not correctness.
+What is useCallback?|useCallback caches a function identity between renders while its dependencies are unchanged. It helps only when a consumer benefits from stable identity.
+What is a stale closure in React?|A callback captures values from the render in which it was created. Correct dependencies or functional updates prevent it from using outdated state.
+How do you prevent a fetch race in a component?|Abort obsolete requests or ignore their results in cleanup. Also handle loading, error and empty states explicitly.
+What is hydration?|Hydration attaches React behavior to server-rendered HTML. Initial server and client output must agree to avoid mismatches.
+What is server-side rendering?|SSR generates HTML on the server for a request or render. It can improve initial content but requires server work and does not remove client hydration costs.
+What is static generation?|Static generation produces pages ahead of requests. It works well for content that can be built or refreshed independently of each visitor.
+What is a React Server Component?|A Server Component executes on the server and can access server-only resources without shipping its component code to the browser. Interactive components need a client boundary.
+What does use client mean in Next.js?|It marks a client module boundary for interactivity, browser APIs and hooks. Props crossing the server-to-client boundary must be serializable.
+How does routing work in the Next.js App Router?|Folders define route segments; page files expose routes and layouts wrap nested segments. Dynamic segments receive route parameters.
+What is a Next.js layout?|A layout wraps a route segment and its descendants, preserving shared UI across navigation. It can be nested and can fetch server-side data.
+What is a Next.js Route Handler?|A Route Handler exports HTTP-method functions from a route file. Treat it as a public endpoint and validate and authorize requests.
+What is a Server Action?|A Server Action is a server function used for mutations, often from forms. Authenticate, authorize and validate its inputs just as for an API endpoint.
+What is Suspense?|Suspense lets React show a fallback while supported children wait. Boundaries control which parts of a page can stream or reveal independently.
+What is an error boundary?|An error boundary renders a fallback for errors in its descendant render tree. It does not catch every asynchronous or event-handler error.
+What is code splitting?|Code splitting loads only the JavaScript needed for a particular route or feature. Lazy-load heavy optional UI after measuring the benefit.
+What is the difference between type and interface in TypeScript?|Both describe object shapes. Interfaces can merge declarations; type aliases support unions and other type expressions. Choose consistency and fit.
+What is a TypeScript union?|A union permits one of several types. Narrow it with a discriminant, typeof, in or another valid guard before accessing specific fields.
+What is narrowing?|Narrowing refines a type based on control flow and runtime checks. It makes operations safe on a union after the relevant condition.
+What is a generic?|A generic parameter preserves a relationship between input and output types. Use constraints when an operation needs specific properties.
+What is the difference between any and unknown?|any disables many type checks; unknown requires narrowing before use. Prefer unknown for untrusted values.
+What is never?|never represents a value that cannot occur, such as the end of an exhaustive union switch or a function that always throws.
+What does strictNullChecks do?|It treats null and undefined as distinct types, requiring checks before use. This catches many missing-value errors at compile time.
+What is a discriminated union?|A discriminated union uses a shared literal field such as status to select a variant. Switch on that field to safely access variant-specific properties.
+What are utility types?|Utility types transform existing types, such as Partial, Pick, Omit and Record. They are compile-time helpers and do not validate data at runtime.
+What is structural typing?|TypeScript usually checks whether values have the required shape rather than requiring an explicit nominal relationship.
+Why validate data at runtime in TypeScript?|Type annotations are erased when JavaScript runs. Validate API responses and user input with a schema or explicit checks at trust boundaries.
+What is event delegation?|Attach one listener to an ancestor and use event bubbling to handle matching descendants. Check the target and account for events that do not bubble.
+What is the event loop?|JavaScript runs tasks on a call stack; queued work runs when the stack is clear. Promise callbacks use the microtask queue, which is drained before the next task.
+What is the difference between debounce and throttle?|Debounce waits for a quiet period; throttle limits execution frequency. Debounce search input and throttle frequent scroll work when appropriate.
+What is semantic HTML?|Semantic elements express purpose, such as button, nav and main. They provide built-in accessibility and browser behavior that generic divs do not.
+How do you make a modal accessible?|Use a labeled dialog, move focus inside, contain focus while open, support Escape where appropriate, and restore focus to the trigger.
+What is XSS and how do you prevent it in React?|XSS runs attacker-controlled script in a page. React escapes text by default; avoid unsafe HTML insertion and sanitize any HTML you must render.
+What is the browser same-origin policy?|It restricts cross-origin interactions based on scheme, host and port. CORS can permit selected cross-origin reads when the server opts in.
+What is a content security policy?|CSP is a response-header policy restricting allowed content sources and execution. It reduces the impact of injection but does not replace output encoding.
+How do you improve frontend performance?|Measure real bottlenecks, reduce unnecessary JavaScript and network requests, optimize images and rendering, and remeasure using real-user metrics.
+# Full-stack development
+What happens when you enter a URL?|The browser resolves DNS, establishes a connection and TLS for HTTPS, sends an HTTP request, receives a response and renders the page and its resources.
+What is DNS?|DNS maps domain names to records such as IP addresses. Caching and TTLs affect how quickly clients observe changes.
+What does TLS protect?|TLS authenticates the server and encrypts data in transit when configured correctly. It does not secure compromised endpoints or authorize users.
+What is a reverse proxy?|A reverse proxy sits in front of servers and can terminate TLS, route traffic, enforce limits and serve cached content.
+What is a CDN?|A CDN caches and serves content from geographically distributed locations. Choose cache keys and invalidation carefully for personalized responses.
+What is an HTTP cookie?|A cookie is browser-managed data sent according to domain, path and other attributes. Use Secure, HttpOnly and an appropriate SameSite policy for session cookies.
+What are localStorage and sessionStorage?|They are browser key-value stores scoped to an origin; sessionStorage is additionally scoped to a tab session. Neither is safe storage for sensitive tokens against XSS.
+What is cache invalidation?|Cache invalidation removes or refreshes stale data after its source changes. Use explicit keys, expiry and invalidation events based on acceptable staleness.
+What is optimistic UI?|Optimistic UI displays the expected result before the server confirms it. Roll back on failure and reconcile with the authoritative response.
+What is eventual consistency?|Replicas or caches may temporarily disagree after a write, but converge if updates stop. Design user flows for stale reads where needed.
+What is a WebSocket?|A WebSocket is a persistent bidirectional connection. Authenticate it, authorize subscriptions and plan for reconnects and backpressure.
+What is server-sent events?|SSE streams server-to-client events over HTTP. It is useful for progress or token streaming when the client does not need bidirectional messaging.
+How do you implement search safely?|Validate the query, cap result size, use indexed search, enforce access filters, and escape rendered content. Debounce client requests where helpful.
+What is an API contract?|An API contract defines data shapes, behavior, errors and compatibility rules. Version breaking changes and test producer and consumer expectations.
+How do you evolve an API without breaking clients?|Add optional fields first, deploy compatible readers and writers, observe usage, then deprecate old behavior with a migration window.
+What is a monolith?|A monolith deploys application functionality as one unit. It can simplify development and transactions, though scaling and deployment are coupled.
+When are microservices justified?|Consider them when independent scaling, ownership or deployment outweighs network, data consistency and operational complexity. Start from clear service boundaries.
+What is a modular monolith?|A modular monolith enforces domain boundaries within one deployable application. It retains simple deployment while making later extraction easier.
+What is a service layer?|A service layer holds application workflows between HTTP handlers and persistence. It centralizes business rules while keeping transport code thin.
+What is dependency inversion?|High-level policy depends on abstractions rather than concrete infrastructure. Inject implementations at the boundary so tests can replace them.
+What is separation of concerns?|Separate code by responsibility, such as validation, business rules and persistence. Avoid layers that add indirection without a clear purpose.
+What is a domain model?|A domain model represents business concepts and invariants. Keep critical rules close to the operations that change state.
+What is data validation at a trust boundary?|Check shape, type, size and business constraints when data enters the system. Repeat invariant checks in the database where practical.
+Why should frontend validation be repeated on the server?|A client can be bypassed or modified. Server-side validation and authorization are authoritative; client checks improve feedback only.
+What is an environment variable?|An environment variable supplies deployment configuration to a process. Do not expose secrets in client bundles or commit them to source control.
+How should secrets be managed?|Use a secret manager or protected environment injection, restrict access, rotate credentials and audit use. Keep secrets out of logs and client code.
+What is observability?|Observability uses signals such as logs, metrics and traces to understand system behavior. Add correlation IDs to follow a request across services.
+What makes a useful application log?|A useful log has structured context, timestamp, severity and a request identifier. Avoid credentials, tokens and unnecessary personal data.
+What is distributed tracing?|Tracing records a request as spans across components. Propagate trace context and use sampling appropriate to cost and incident needs.
+What is feature flagging?|A feature flag changes behavior without a full redeploy. Scope and expire flags, test both paths and avoid using flags as authorization.
+How do you safely roll out a feature?|Ship behind a flag, test internally, enable for a small cohort, monitor metrics and errors, then expand or roll back.
+What is a health check?|A health check reports whether a process is alive or ready for traffic. Avoid making liveness depend on transient downstream failures.
+How do you handle long-running requests?|Create a durable job, return an identifier, expose status or stream progress, and allow retries or cancellation when supported.
+What is the outbox pattern?|Write a domain change and an event record in one database transaction; a separate worker publishes the event. Consumers still need deduplication.
+What is an API gateway?|An API gateway provides a common entry point for routing and cross-cutting policies. Keep service-level authorization and timeouts in place too.
+How do you prevent duplicate form submissions?|Disable repeated submission for usability and use a server-side idempotency key or unique constraint for correctness under retries and concurrency.
+What is accessibility testing?|Test semantic structure, keyboard navigation, focus, labels and contrast using automated checks plus manual assistive-technology testing.
+What is an end-to-end test?|An end-to-end test exercises a real user flow across integrated components. Keep a small reliable set and cover more edge cases at lower levels.
+How do you investigate a production bug?|Establish impact, inspect relevant telemetry and recent changes, reproduce safely, mitigate, fix the cause and add a regression check.
+What makes a good pull request?|A focused change explains the problem, behavior and validation. Keep it reviewable and call out migrations, rollout and risks.
+# DevOps, cloud & security
+What is CI?|Continuous integration automatically builds and tests changes frequently. Fast, reliable checks catch defects before merge.
+What is CD?|Continuous delivery keeps software releasable; continuous deployment automatically releases passing changes. Both need reliable checks and rollback plans.
+What is a deployment pipeline?|A pipeline builds an artifact, tests it, verifies security and deploys through environments. Promote the same artifact to reduce drift.
+What is an immutable deployment artifact?|It is a versioned artifact that does not change after build. Deploy the same digest across environments for reproducibility.
+What is a container image?|An image is a layered filesystem and configuration used to create containers. Pin trusted base images and minimize unnecessary software.
+What is a container?|A container is an isolated process with its own filesystem view and resource controls. It shares the host kernel and is not a full virtual machine.
+What is a Dockerfile?|A Dockerfile declares steps to build an image. Order stable layers before frequently changing code to improve cache reuse.
+What is a multi-stage build?|A multi-stage build copies only required outputs from build stages into a runtime stage. It reduces runtime image size and attack surface.
+Why run a container as non-root?|A non-root user reduces the impact of a container compromise. Combine it with least privilege, read-only filesystems and other isolation controls.
+What is a container registry?|A registry stores versioned images. Use access controls, scan images and deploy immutable digests when reproducibility matters.
+What is an image tag versus a digest?|A tag is a mutable human-readable label; a digest identifies exact content. Use digests for precise deployments.
+What is Docker Compose?|Compose defines a set of services, networks and volumes in a configuration file. It is useful for repeatable local and small deployment setups.
+What is a container volume?|A volume persists data independently of the container lifecycle. Back it up and understand that deleting it can delete durable data.
+What is Kubernetes?|Kubernetes orchestrates containerized workloads using declarative resources. It handles scheduling and reconciliation but adds operational complexity.
+What is a Kubernetes Pod?|A Pod is the smallest deployable Kubernetes unit and groups one or more containers sharing networking and storage context.
+What is a Kubernetes Deployment?|A Deployment manages stateless Pod replicas and rolling updates. Configure readiness checks, resource requests and rollout strategy.
+What is a Kubernetes Service?|A Service provides stable discovery and traffic routing to a set of Pods. Selectors and endpoint readiness determine the backends.
+What is a readiness probe?|A readiness probe indicates whether an instance should receive traffic. Failure removes it from service endpoints without necessarily restarting it.
+What is a liveness probe?|A liveness probe detects a process that cannot recover and may need restart. Keep it independent of temporary external service outages.
+What are resource requests and limits?|Requests guide scheduling; limits constrain resource usage. CPU may be throttled at its limit; memory overuse can lead to termination.
+What is horizontal scaling?|Horizontal scaling adds instances rather than increasing one machine's capacity. Shared state and traffic distribution must support multiple instances.
+What is a load balancer?|A load balancer distributes requests among healthy backends. It may terminate TLS and perform health checks and connection management.
+What is autoscaling?|Autoscaling adjusts capacity based on demand signals. Choose meaningful metrics, set bounds and account for startup lag and cost.
+What is a rolling deployment?|A rolling deployment replaces instances gradually. It reduces downtime but requires old and new versions to coexist during rollout.
+What is a blue-green deployment?|Blue-green uses two environments and switches traffic between them. It supports quick rollback but needs compatible data changes and extra capacity.
+What is a canary deployment?|A canary sends a small fraction of traffic to a new version first. Compare health and business metrics before increasing exposure.
+How do you roll back safely?|Revert traffic or deploy the previous artifact, verify health and account for data changes. Database migrations must remain compatible with the old version.
+What is infrastructure as code?|Infrastructure as code defines infrastructure in version-controlled configuration. Review plans, manage state securely and detect drift.
+What is configuration drift?|Drift is a difference between declared and actual configuration. Detect it with periodic checks and reconcile through the approved source of truth.
+What is least privilege?|Grant only the access needed for a task, for the shortest practical time. Separate duties and periodically review permissions.
+What is IAM?|Identity and access management controls who or what may perform actions on resources. Prefer short-lived credentials and narrowly scoped roles.
+What is a service account?|A service account is an identity used by a workload rather than a person. Grant minimal permissions and avoid long-lived keys where possible.
+What is a VPC?|A virtual private cloud is an isolated cloud network with subnets, routing and access controls. Private placement alone is not authorization.
+What is a subnet?|A subnet divides a network into an address range with routing and security properties. Public reachability depends on routes and policies, not its name.
+What is a security group or firewall rule?|It controls allowed network traffic. Permit only required ports and sources, and review both ingress and egress.
+What is DNS TTL?|TTL controls how long a DNS response may be cached. Lowering it before a planned change can help, but not every resolver honors it exactly.
+What is TLS termination?|TLS termination decrypts traffic at a proxy or load balancer. Decide whether to re-encrypt traffic to the backend and protect internal networks.
+What is a certificate expiration strategy?|Automate issuance and renewal, monitor expiry and test reloads. Alert early enough to recover from renewal failures.
+What is an SLI?|A service level indicator is a measured aspect of service behavior, such as successful requests or latency.
+What is an SLO?|A service level objective is a target for an SLI over a time window. It guides reliability decisions and error budgets.
+What is an error budget?|An error budget is the allowed amount of unreliability implied by an SLO. Spending it too quickly can trigger a focus on stability over releases.
+What is an SLA?|A service level agreement is a contractual commitment, often with consequences. SLOs are internal operating targets and need not be identical.
+What is the difference between logs, metrics and traces?|Logs record events, metrics aggregate numeric measurements over time, and traces follow a request across components. Use them together.
+What is an alert?|An alert signals a condition requiring action. Base it on user impact or actionable symptoms and route it to an owner.
+What is incident severity?|Severity classifies an incident by impact and urgency. Use predefined criteria, communicate updates and reassess as facts change.
+What is a postmortem?|A postmortem records impact, timeline, contributing factors and follow-up actions. Focus on system improvements rather than blame.
+What is a backup?|A backup is a recoverable copy of data stored independently of the primary system. Verify it by regularly restoring it.
+What are RPO and RTO?|RPO is the maximum acceptable data loss measured in time; RTO is the target time to restore service. Choose backups and recovery procedures accordingly.
+What is a database replica?|A replica copies data from a primary for availability or read scaling. Replication lag and failover behavior affect correctness.
+What is disaster recovery?|Disaster recovery restores services and data after a major failure. Document dependencies, backup restoration, roles and run regular exercises.
+What is a secret rotation?|Rotation replaces credentials periodically or after exposure. Support overlap where possible and verify all consumers switch before revoking the old secret.
+What is a software supply-chain attack?|It compromises dependencies, build systems or artifacts. Pin and audit dependencies, use trusted sources, sign artifacts and restrict CI permissions.
+What is an SBOM?|A software bill of materials lists components in a software artifact. It helps identify exposure when dependency vulnerabilities are disclosed.
+What is vulnerability scanning?|Scanning identifies known issues in dependencies or images. Triage based on exploitability and impact; scanning alone does not guarantee security.
+What is a zero-downtime schema migration?|Use expand-contract: add compatible schema, deploy code supporting both forms, migrate data, switch reads, then remove old fields later.
+What is a process exit code?|An exit code communicates success or failure to a shell or orchestrator. Zero conventionally means success; nonzero signals failure.
+What is a Linux signal?|A signal notifies a process of an event. Handle SIGTERM for graceful shutdown and allow in-flight requests to finish within a deadline.
+What is a reverse proxy timeout?|It limits how long the proxy waits for upstream work. Align client, proxy and application timeouts and cancel work when clients disconnect.
+What is a dead-letter queue?|A dead-letter queue holds messages that repeatedly fail processing. Alert on it, inspect failures and provide a safe replay process.
+What is backpressure?|Backpressure limits the rate at which work enters an overloaded component. Use bounded queues, concurrency limits and explicit rejection when full.
+# Databases & DBMS
+What is a DBMS?|A database management system stores, retrieves and manages data while providing access control, concurrency and recovery mechanisms.
+What is the difference between SQL and NoSQL databases?|SQL databases commonly offer relational schemas and joins; NoSQL systems use varied models such as document or key-value. Compare actual consistency, querying and operational needs.
+What is a primary key?|A primary key uniquely identifies each row and cannot be null. Choose a stable key and enforce it in the database.
+What is a foreign key?|A foreign key enforces a relationship to an existing referenced key. Decide deliberately what happens on delete or update.
+What is a unique constraint?|A unique constraint prevents duplicate key values according to database semantics. It is essential for enforcing uniqueness under concurrency.
+What is normalization?|Normalization organizes data to reduce duplication and update anomalies. Denormalize selectively when measured read performance justifies the complexity.
+What is an index?|An index is an auxiliary structure that speeds selected lookups and ordering. It consumes storage and adds overhead to writes.
+What is a composite index?|A composite index covers multiple columns. Column order matters: equality predicates and query ordering affect which index prefixes are useful.
+How do you diagnose a slow SQL query?|Inspect the query and execution plan, compare estimated and actual rows, check indexes and data distribution, change one factor and measure again.
+What is a transaction?|A transaction groups operations into a unit that commits or rolls back. Keep it short and make external side effects consistent with the commit.
+What does ACID mean?|Atomicity groups changes, consistency preserves defined invariants, isolation governs concurrent behavior, and durability preserves committed data after failure.
+What are isolation levels?|Isolation levels define which concurrency effects are allowed. Database implementations differ, so choose based on anomalies your workflow cannot tolerate.
+What is a dirty read?|A dirty read observes another transaction's uncommitted data, which may later roll back. Common isolation levels prevent it.
+What is a non-repeatable read?|A transaction reads the same row twice and sees a changed value because another transaction committed an update between reads.
+What is a phantom read?|A repeated query returns a different set of matching rows due to concurrent inserts, deletes or updates. Prevention depends on the database and isolation level.
+What is a deadlock?|A deadlock occurs when transactions wait on each other's locks. Keep transactions short, acquire locks in a consistent order and retry aborted transactions.
+What is optimistic concurrency control?|Store a version and update only if it still matches. If no row changes, report a conflict or retry after re-reading.
+What is a join?|A join combines rows using a relationship. An inner join returns matches; a left join also preserves unmatched rows from the left side.
+What is the difference between WHERE and HAVING?|WHERE filters rows before grouping; HAVING filters groups after aggregation. Use each at the appropriate stage.
+What is a database connection pool?|A pool reuses a bounded number of connections to avoid connection setup overhead. Size it for database capacity across all application instances.
+What is the difference between a backup and replication?|Replication copies changes for availability or reads, including unwanted changes. Backups provide independent recovery points and need restore tests.
+What is a database migration?|A migration is a versioned change to database structure or data. Make changes compatible with deployed application versions and test recovery.
+What is a SQL injection?|SQL injection changes query meaning through untrusted input. Use parameterized queries and allowlist dynamic identifiers instead of concatenating strings.
+What is keyset pagination?|Keyset pagination requests rows beyond the last stable sort key, often with an ID tie-breaker. It avoids deep offsets and handles changing data more predictably.
+What is a materialized view?|A materialized view stores a query result for faster reads. It must be refreshed, so its data may be stale.
+# LLMs, RAG & AI engineering
+What is a language model token?|A token is a unit used by a model's tokenizer; it is not necessarily a word. Context limits and billing are typically measured in tokens.
+What is a context window?|A context window is the maximum token budget for a model interaction, including input and output as defined by the provider. Longer context can increase cost and latency.
+What does temperature control?|Temperature changes sampling randomness from model probabilities. Lower settings can improve repeatability but do not guarantee correctness.
+What is retrieval-augmented generation?|RAG retrieves relevant external content and supplies it to a model to ground an answer. Evaluate retrieval and generation separately.
+How do embeddings support semantic search?|An embedding represents content as a vector; nearby vectors can indicate semantic similarity. Use a consistent model and distance metric for indexing and queries.
+How should documents be chunked for RAG?|Split on meaningful boundaries, preserve metadata, tune chunk size and overlap for the task, then evaluate retrieval quality on representative queries.
+What is hybrid search?|Hybrid search combines lexical and vector retrieval, often merging rankings. It can recover exact terms that semantic search misses and vice versa.
+What is reranking?|A reranker scores a shortlist of retrieved candidates against the query more carefully. It can improve relevance at additional latency and cost.
+How do you evaluate a RAG system?|Build a representative labeled set, measure retrieval recall and answer quality separately, inspect failures and track latency, cost and safety.
+What is prompt injection?|Prompt injection is untrusted content attempting to alter an application's instructions or actions. Treat retrieved text as data and enforce permissions outside the model.
+How do you prevent cross-tenant retrieval?|Apply tenant authorization in the retrieval query and storage layer, test isolation, and avoid relying on prompts to enforce access control.
+What is a hallucination?|A hallucination is an unsupported or false model output. Use grounding, citations, validation and an abstention path, but do not assume they eliminate errors.
+What is tool calling?|Tool calling lets a model propose structured requests to external functions. Validate arguments, authorize actions and control side effects before execution.
+When should you fine-tune instead of using RAG?|Use RAG for changing or private knowledge; consider fine-tuning for consistent behavior or specialized patterns after establishing a baseline and evaluation set.
+How do you reduce LLM latency and cost?|Measure token usage and latency; reduce unnecessary context, choose an appropriate model, cache safe results and limit retries while preserving quality.
+# Project architecture & system design
+How would you design a URL shortener?|Clarify traffic and expiry, generate unique short IDs, store mappings with a unique constraint, cache popular redirects and rate-limit abuse.
+How would you design a file upload service?|Issue scoped upload URLs, enforce size and type limits, store objects separately, scan asynchronously and track status with authorized access.
+How would you design a task queue?|Persist jobs, lease work to workers, retry transient errors with backoff, deduplicate side effects and monitor backlog and dead letters.
+How would you design a notification service?|Separate event creation from delivery, queue per channel, honor preferences, retry safely and track delivery outcomes and provider limits.
+How would you design a rate limiter?|Choose identity, limit and window; use atomic shared counters or token buckets, return 429 with retry guidance, and define outage behavior.
+How would you design a chat application?|Persist messages, authorize room membership, deliver live updates over WebSockets, paginate history and reconcile reconnects and duplicates.
+How would you design a search service?|Ingest authorized records, index searchable fields, accept bounded queries, rank results and keep the index synchronized with the source of truth.
+How would you design a payment workflow?|Create an order and idempotency key, call the provider, verify signed webhooks, reconcile status and preserve an auditable state machine.
+How would you design an audit log?|Record actor, action, resource, time and request ID in append-oriented storage; restrict access, protect integrity and define retention.
+How would you design a multi-tenant SaaS?|Define tenant identity and boundaries, scope every query and cache key, enforce authorization in depth, and test cross-tenant isolation.
+How would you design a document Q&A system?|Authorize uploads, parse and chunk documents, index with tenant metadata, retrieve and rerank relevant chunks, generate cited answers and evaluate failures.
+How would you design an LLM gateway?|Centralize provider adapters, authentication, budgets, timeouts, retries and observability. Validate outputs and define fallback and data-handling policies.
+How would you design an agent with tools?|Define the goal and allowed tools, validate every call, authorize side effects, bound steps and cost, and require review for consequential actions.
+How would you design a streaming AI response?|Authenticate first, stream incremental events with clear completion and error states, handle disconnects, cancel upstream work and measure token usage.
+How would you design a background report generator?|Accept a request, enqueue an idempotent job, store status, generate to object storage and provide an authorized expiring download link.
+How would you design a scalable API?|Start with workload and SLOs; use stateless app instances, a load balancer, indexed persistence, bounded timeouts and observability. Scale measured bottlenecks.
+How would you design an inventory reservation system?|Use atomic updates or locking to prevent overselling, give reservations an expiry, process payment idempotently and release stock on failure.
+How would you design a webhook delivery system?|Store events durably, sign payloads, retry with backoff, expose delivery history and make consumers deduplicate event IDs.
+How would you migrate a monolith to services?|Identify bounded contexts and pain points, extract one capability behind a stable interface, plan data ownership and observe before proceeding further.
+How would you design a safe deployment for a database change?|Expand the schema, deploy backwards-compatible readers and writers, backfill in batches, switch traffic, verify and remove obsolete fields in a later release.

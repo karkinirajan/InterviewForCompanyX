@@ -592,3 +592,25 @@ li.task.checked { color: var(--muted); text-decoration: line-through; text-decor
 }
 
 @media (max-width: 640px) { .level-ladder { grid-template-columns: 1fr; } }
+
+/* Interview practice */
+.round-tabs { display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem; }
+.round-tabs a { padding:.55rem .9rem; border:1px solid currentColor; border-radius:.4rem; text-decoration:none; }
+.round-tabs a[aria-current="page"] { font-weight:700; }
+.round-filters { display:flex; gap:1rem; flex-wrap:wrap; margin:2rem 0 1rem; }
+.round-filters label { display:grid; gap:.4rem; flex:1 1 13rem; font-weight:600; }
+.round-filters input, .round-filters select { width:100%; padding:.65rem; border:1px solid currentColor; border-radius:.35rem; background:transparent; color:inherit; font:inherit; }
+.round-list { display:grid; gap:1rem; margin-bottom:3rem; }
+.round-card { border:1px solid var(--line, #aab5af); border-radius:.6rem; padding:1.25rem; }
+.round-card h3 { margin:.5rem 0 1rem; }
+.round-meta { font-size:.85rem; opacity:.8; }
+.round-confirm { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem; }
+.round-answer { margin-top:1rem; }
+.round-answer-text { white-space:pre-wrap; }
+.round-answer pre { overflow:auto; padding:1rem; background:#17242b; color:#f2f5f2; border-radius:.4rem; }
+.round-roadmap { margin: 2rem 0; }
+.round-roadmap-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 10rem),1fr)); gap:.7rem; }
+.round-topic { display:flex; flex-direction:column; align-items:flex-start; gap:.4rem; text-align:left; border:1px solid var(--line,#aab5af); border-radius:.55rem; padding:1rem; background:transparent; color:inherit; font:inherit; cursor:pointer; }
+.round-topic[aria-pressed="true"] { outline:2px solid currentColor; outline-offset:2px; }
+.round-topic span { font-size:.875rem; }
+@media (max-width: 480px) { .round-filters { flex-direction:column; } .round-filters label { flex:auto; } .round-confirm { align-items:stretch; flex-direction:column; } }
